@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A股财报自动下载与检索</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>A股财报自动下载与检索（样本2+2）</h1>
+
+    <section class="card">
+      <div class="row">
+        <button id="btn-sync">同步样本财报（后台任务）</button>
+        <span id="sync-status" class="muted"></span>
+      </div>
+      <p class="muted">首次运行建议先点一次同步。下载完成后即可结构化筛选与全文搜索。</p>
+      <div class="row">
+        <progress id="sync-progress" value="0" max="100" style="width: 360px;"></progress>
+        <span id="sync-progress-text" class="muted"></span>
+      </div>
+      <pre id="sync-log" class="log"></pre>
+    </section>
+
+    <section class="card">
+      <h2>按申万一级行业下载“板块前三龙头”财报</h2>
+      <div class="row">
+        <label>板块
+          <select id="sw_sector_code">
+            <option value="">请选择</option>
+            {% for s in sw_sectors %}
+              <option value="{{ s.code }}">{{ s.code }} {{ s.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>龙头数量
+          <select id="sw_top_n">
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+          </select>
+        </label>
+        <button id="btn-sw-preview">查看龙头</button>
+        <button id="btn-sw-refresh-all">刷新全部板块龙头缓存（后台任务）</button>
+        <button id="btn-sw-sync">下载该板块龙头财报（后台任务）</button>
+      </div>
+      <div class="row">
+        <label>年份（可多选，用英文逗号）
+          <input id="sw_years" value="{{ years | join(',') }}" style="width: 220px;" />
+        </label>
+        <label>类型（annual=年报，semiannual=半年报；逗号分隔）
+          <input id="sw_periods" value="{{ periods | join(',') }}" style="width: 260px;" />
+        </label>
+      </div>
+      <div id="sw-leaders" class="results"></div>
+      <pre id="sw-log" class="log"></pre>
+    </section>
+
+    <section class="card">
+      <h2>全文检索</h2>
+      <div class="row">
+        <input id="q" placeholder="输入关键词（如：现金流、营业收入）" style="flex:1" />
+        <button id="btn-search">搜索</button>
+      </div>
+
+      <div class="row">
+        <label>公司
+          <select id="company_id">
+            <option value="">全部</option>
+            {% for c in companies %}
+              <option value="{{ c.id }}">{{ c.exchange }} {{ c.code }} {{ c.name }}（{{ c.board }}）</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>年份
+          <select id="fiscal_year">
+            <option value="">全部</option>
+            {% for y in years %}
+              <option value="{{ y }}">{{ y }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>类型
+          <select id="period">
+            <option value="">全部</option>
+            {% for p in periods %}
+              <option value="{{ p }}">{{ "年报" if p=="annual" else "半年报" }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      <div id="results" class="results"></div>
+    </section>
+
+    <section class="card">
+      <h2>结构化浏览</h2>
+      <div class="row">
+        <button id="btn-list">列出报告（按筛选条件）</button>
+      </div>
+      <div id="list" class="results"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

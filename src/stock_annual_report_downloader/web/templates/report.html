@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ report.title }}</title>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <main class="container">
+    <p><a href="/">← 返回搜索</a></p>
+
+    <h1 class="h1">{{ report.title }}</h1>
+
+    <section class="card">
+      <div><strong>公司：</strong>{{ company.exchange }} {{ company.code }} {{ company.name }}（{{ company.board }}）</div>
+      <div><strong>年度：</strong>{{ report.fiscal_year }}</div>
+      <div><strong>类型：</strong>{{ "年报" if report.period=="annual" else "半年报" }}</div>
+      <div><strong>披露日期：</strong>{{ report.publish_date }}</div>
+      <div><strong>来源链接：</strong><a href="{{ report.source_url }}" target="_blank" rel="noreferrer">打开交易所原链接</a></div>
+    </section>
+
+    {% if pdf_url %}
+      <section class="card">
+        <h2>PDF 预览</h2>
+        <iframe src="{{ pdf_url }}" style="width: 100%; height: 80vh; border: 1px solid #ddd;"></iframe>
+      </section>
+    {% else %}
+      <p class="muted">本地未找到 PDF 文件。</p>
+    {% endif %}
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,11 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+Jinja2==3.1.4
+requests==2.32.3
+python-dateutil==2.9.0.post0
+pdfminer.six==20240706
+whoosh==2.7.4
+jieba==0.42.1
+pydantic==2.9.2
+pydantic-settings==2.5.2
+akshare==1.18.56
